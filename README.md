@@ -1,4 +1,4 @@
-# Java Console Hangman Game 🎯
+# Java Console Hangman Game ✏️
 
 A simple and interactive **console-based Hangman game** written in Java.  
 This project allows the user to guess words letter by letter, manage custom word lists, and play multiple rounds, while practicing core Java concepts such as file handling, user input validation, exception handling, and modular design.
