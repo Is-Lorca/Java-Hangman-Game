@@ -6,8 +6,8 @@ import java.util.Scanner;
 
 public class Main {
     static CleanScreen clearScreen = new CleanScreen();
-    static FileManipulation file = new FileManipulation(); 
     static Scanner scanner = new Scanner(System.in);
+    static FileManipulation file = new FileManipulation(scanner); 
     static Random random = new Random();
     public static void main(String[] args) {
         //variables
@@ -41,7 +41,7 @@ public class Main {
             switch(userChoice){
                 //1 - Add user's own words
                 case 1 ->{
-                    wordsArray = file.wordsArray();
+                    wordsArray = file.playableWords(file.wordsArray());
                     coreGame(wordsArray);
                 }
                 //2 - start playing (with default words only) 
@@ -66,6 +66,7 @@ public class Main {
         }
         //goodbye message -> main
         System.out.print("\nThank you for playing!");
+        scanner.close();
     }
     static void welcome(){
         String title = "Hangman Game";
@@ -118,8 +119,8 @@ public class Main {
                 scanner.nextLine();
             }
         }
-        //ternary operator: if choice = 1, use userwords : (else) use file.newWordsArray(userWords)
-        wordsToUse = (choice == 1) ? userWords: file.newWordsArray(userWords);
+        //ternary operator: if choice = 1, use userwords : (else) file.playableWords(file.newWordsArray(userWords))
+        wordsToUse = (choice == 1) ? userWords: file.playableWords(file.newWordsArray(userWords));
         keepPlaying = true;
 
         while(keepPlaying){
@@ -159,12 +160,8 @@ public class Main {
         char guess;
         ArrayList<Character> secretWord, wrongLetter = new ArrayList<>();
 
-        //remove the \n and the "User:" from the Array
-        wordsArray.remove(22);
-        wordsArray.remove(21);
-
-        //bound 22 (exclusive) because we remove the User field and the \n before it-default have 22 words
-        index = random.nextInt(0, 22);
+        //take all the words available at the wordsArray
+        index = random.nextInt(wordsArray.size());
         //get the word
         word = wordsArray.get(index).toUpperCase();
         

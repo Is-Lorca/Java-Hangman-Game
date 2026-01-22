@@ -1,4 +1,5 @@
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -6,9 +7,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class FileManipulation extends CheckString{
-    private String filePath = "src\\words\\words.txt";
-    Scanner scanner = new Scanner(System.in);
+public class FileManipulation{
+    private String filePath = "src" + File.separator + "words" + File.separator + "words.txt";
+    public Scanner scanner;
+    CheckString checkString = new CheckString();
+
+    public FileManipulation(Scanner scanner){
+        this.scanner = scanner;
+    }
 
     //method to create a file with the (default) words to be used at the game -> use only one time
     public void createFile(){
@@ -50,25 +56,14 @@ public class FileManipulation extends CheckString{
     }
 
     //method to find the User field 
-    public int userWordsField(){
-        //variables
-        ArrayList<String> lines;
-        int userIndex;
-        
-        lines = wordsArray();
-
-        //search "User:" -> userIndex will be 22
-        userIndex = -1;
+    public int userWordsField(ArrayList<String> lines){
+        //search "User:" -> userIndex will be 22 (in this version)
         for(int i = 0; i<lines.size(); i++){
             if(lines.get(i).trim().equalsIgnoreCase("User:")){
-                userIndex = i;
-                break;
+                return i;
             }
         }
-        if(userIndex == -1){
-            System.out.println("User index not found");
-        }
-        return userIndex;
+        return -1;
     }
 
     //method to the user enter their own words
@@ -81,7 +76,7 @@ public class FileManipulation extends CheckString{
         System.out.println("Enter the words you wish to add (send exit to stop):");
         while(true){
             word = scanner.nextLine().trim().toLowerCase();
-            check = symbolsAndNumbers(word);
+            check = checkString.symbolsAndNumbers(word);
             if(check == true){
                 System.out.println("Just letters, no symbols or numbers");
                 continue;
@@ -101,8 +96,8 @@ public class FileManipulation extends CheckString{
     //method to wrap the default words with the new 
     public ArrayList<String> newWordsArray(ArrayList<String> newWords){
         //variables
-        int userIndex = userWordsField(), userField;
         ArrayList<String> wordsDefault = wordsArray();
+        int userIndex = userWordsField(wordsDefault), userField;
 
         newWords = listUpdate(newWords, wordsDefault);
         //set the right place to add the new words
@@ -113,14 +108,15 @@ public class FileManipulation extends CheckString{
 
         return wordsDefault;
     }
-    
+
     //check if any word in newWords already exist in wordsDefault
     public ArrayList<String> listUpdate(ArrayList<String> userWords, ArrayList<String> defaultWords){
         //variables
-        boolean equals = false;
+        boolean equals;
         ArrayList<String> filtered = new ArrayList<>();
         
         for(String word : userWords){
+            equals = false;
 
             for(String prime : defaultWords){
                 if(prime.equalsIgnoreCase(word)){
@@ -134,6 +130,19 @@ public class FileManipulation extends CheckString{
 
         }
         return filtered;
+    }
+    public ArrayList<String> playableWords(ArrayList<String> wordsList){
+        //variables
+        ArrayList<String> playableWords = new ArrayList<>();
+
+        //remove \n and the "User:"
+        for(String word: wordsList){
+            if(word != null && !word.isBlank() && !word.equalsIgnoreCase("User:")){
+                playableWords.add(word);
+            }
+        }
+
+        return playableWords;
     }
 
 }

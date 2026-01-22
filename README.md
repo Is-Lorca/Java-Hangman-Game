@@ -141,18 +141,7 @@ If you wish to change the default words, go to the file `FileManipulation` and s
    
 ---
 
-## ⚠️ Possible Issues
-
-### File Path Compatibility
-
-The project uses a relative file path:
-```
-src\words\words.txt
-```
-On non-Windows systems, you may need to adjust it to:
-```
-src/words/words.txt
-```
+## ⚠️ Possible Issue
 
 ### Console Screen Clearing
 
